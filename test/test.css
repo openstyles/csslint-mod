@@ -797,3 +797,5 @@ a {flex-flow: row wr/*incomplete*/}
   color: color-mix(in oklab, teal, olive, blue);
   color: color-mix(in oklab, teal 20%, olive 30%, blue 50%);
 }
+
+.transform-origin { transform-origin: top right; }

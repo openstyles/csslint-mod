@@ -49,9 +49,20 @@ export default class Matcher {
       return (/**@type{BracesMatcher}*/this).min === 0;
     let res = this._meta;
     if (res === ALT) {
-      for (const m of (/**@type{AltMatcher}*/this).ms)
-        if ((res = m.match(expr, p)))
-          break;
+      let max = 0;
+      let maxRes;
+      for (const m of (/**@type{AltMatcher}*/this).ms) {
+        if ((res = m.match(expr, p))) {
+          maxRes = res;
+          max = Math.max(max, expr.i);
+          if (!expr.hasNext) break;
+          expr.i = i;
+        }
+      }
+      if (maxRes) {
+        res = maxRes;
+        expr.i = max;
+      }
     } else if (res) {
       res = this.test(expr, p);
     } else {
