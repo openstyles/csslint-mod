@@ -46,7 +46,7 @@ const VTComplex = {
   '<contain-intrinsic>': 'auto? [ none | <len> ]',
   '<content-distribution>': 'space-between | space-around | space-evenly | stretch',
   '<content-list>': '[ <string> | <image> | <attr> | content( text | before | after | first-letter | marker ) | counter() | counters() | leader() | open-quote | close-quote | no-open-quote | no-close-quote | target-counter() | target-counters() | target-text() ]+',
-  '<content-position>': 'center | start | end | flex-start | flex-end',
+  '<content-position>': 'center|start|end|flex-start|flex-end|flow-start|flow-end',
   '<coord-box>': '<box> | <box-fsv>',
   '<corner-shape-value>': 'round|scoop|bevel|notch|square|squircle|<fn:cornerShape>',
 
@@ -120,7 +120,7 @@ const VTComplex = {
   '<rule-width>': () => _makeGapRule('<line-width>'),
   '<rule>': () => _makeGapRule(_borderShorthand),
 
-  '<self-position>': 'center | start | end | self-start | self-end | flex-start | flex-end',
+  '<self-position>': 'center|start|end|self-start|self-end|flex-start|flex-end|flow-start|flow-end',
   '<shadow>': 'inset? && [ <len>{2,4} && <color>? ]',
   '<shape-box>': '<box> | margin-box',
   '<shape-radius>': '<len-pct0+> | closest-side | farthest-side',
