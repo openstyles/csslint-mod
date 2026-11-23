@@ -1210,7 +1210,7 @@ const VTComplex = {
   '<contain-intrinsic>': 'auto? [ none | <len> ]',
   '<content-distribution>': 'space-between | space-around | space-evenly | stretch',
   '<content-list>': '[ <string> | <image> | <attr> | content( text | before | after | first-letter | marker ) | counter() | counters() | leader() | open-quote | close-quote | no-open-quote | no-close-quote | target-counter() | target-counters() | target-text() ]+',
-  '<content-position>': 'center | start | end | flex-start | flex-end',
+  '<content-position>': 'center|start|end|flex-start|flex-end|flow-start|flow-end',
   '<coord-box>': '<box> | <box-fsv>',
   '<corner-shape-value>': 'round|scoop|bevel|notch|square|squircle|<fn:cornerShape>',
 
@@ -1284,7 +1284,7 @@ const VTComplex = {
   '<rule-width>': () => _makeGapRule('<line-width>'),
   '<rule>': () => _makeGapRule(_borderShorthand),
 
-  '<self-position>': 'center | start | end | self-start | self-end | flex-start | flex-end',
+  '<self-position>': 'center|start|end|self-start|self-end|flex-start|flex-end|flow-start|flow-end',
   '<shadow>': 'inset? && [ <len>{2,4} && <color>? ]',
   '<shape-box>': '<box> | margin-box',
   '<shape-radius>': '<len-pct0+> | closest-side | farthest-side',
@@ -1665,9 +1665,20 @@ class Matcher {
       return (/**@type{BracesMatcher}*/this).min === 0;
     let res = this._meta;
     if (res === ALT) {
-      for (const m of (/**@type{AltMatcher}*/this).ms)
-        if ((res = m.match(expr, p)))
-          break;
+      let max = 0;
+      let maxRes;
+      for (const m of (/**@type{AltMatcher}*/this).ms) {
+        if ((res = m.match(expr, p))) {
+          maxRes = res;
+          max = Math.max(max, expr.i);
+          if (!expr.hasNext) break;
+          expr.i = i;
+        }
+      }
+      if (maxRes) {
+        res = maxRes;
+        expr.i = max;
+      }
     } else if (res) {
       res = this.test(expr, p);
     } else {
