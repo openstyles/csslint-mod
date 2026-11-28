@@ -197,7 +197,7 @@ const CSSLint = Object.assign(new parserUtil.EventDispatcher(), {
 
 function applyEmbeddedOverrides(text, ruleset, allow, ignore) {
   let ignoreStart = null;
-  let ignoreEnd = null;
+  let ignoreEnd;
   let lineno = 0;
   let eol = -1;
   let m;
@@ -220,7 +220,7 @@ function applyEmbeddedOverrides(text, ruleset, allow, ignore) {
         ignoreStart ||= lineno;
       } else if ((ignoreEnd = lineno) && ignoreStart) {
         ignore.push([ignoreStart, ignoreEnd]);
-        ignoreStart = ignoreEnd = 0;
+        ignoreStart = 0;
       }
     } else {
       for (const rule of ovr) {

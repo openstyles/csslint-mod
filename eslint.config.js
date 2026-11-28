@@ -1,5 +1,6 @@
 import globals from 'globals';
 import {getInlineConsts} from './rollup.util.mjs';
+import eslintJS from '@eslint/js';
 import pluginStylistic from '@stylistic/eslint-plugin';
 import * as pluginSecureCoding from 'eslint-plugin-secure-coding';
 
@@ -33,6 +34,7 @@ export default [
     ],
   },
   //#endregion
+  eslintJS.configs.recommended,
   pluginSecureCoding.configs.recommended,
   pluginStylistic.configs.recommended,
   //#region Global rules

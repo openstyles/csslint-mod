@@ -588,6 +588,7 @@ class Parser extends EventDispatcher {
     if (v === STRING) v = tok.string;
     else if (tok.name === 'url') v = tok.uri ?? this._function(stream).expr.parts[0].string;
     else stream._failure('STRING, URI, url()');
+    return v;
   }
 
   //#endregion
