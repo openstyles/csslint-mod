@@ -705,7 +705,7 @@ var ruleKnownProperties = [{
 
 var ruleKnownPseudos = [{
   name: 'Require use of known pseudo selectors',
-  // eslint-disable-next-line max-len
+  // eslint-disable-next-line @stylistic/max-len
   url: 'https://developer.mozilla.org/docs/Learn/CSS/Building_blocks/Selectors/Pseudo-classes_and_pseudo-elements',
 }, (rule, parser, reporter) => {
   // 1 = requires ":"
@@ -1416,8 +1416,8 @@ var ruleZeroUnits = [{
   });
 }];
 
-/**                                     1                        2      3         4 */
-const rxEmbedded = /\/\*\s*csslint\s+(?:(allow)\s*:|ignore\s*:\s*(start|(end))\b)?((?:[^*]+|\*(?!\/))+?)\*\//ig;
+/**                                     1                        2      3               4 */
+const rxEmbedded = /\/\*\s*csslint\s+(?:(allow)\s*:|ignore\s*:\s*(start|(end))\b|(?=\S))([^*]*(?:\*(?!\/)[^*]*)*)\*\//ig;
 const rxGrammarAbbr = /([-<])(int|len|num|pct|rel-(\w{3}))(?=\W)/g;
 const ABBR_MAP = {
   int: 'integer',
@@ -1575,7 +1575,7 @@ const CSSLint = Object.assign(new parserUtil.EventDispatcher(), {
 
 function applyEmbeddedOverrides(text, ruleset, allow, ignore) {
   let ignoreStart = null;
-  let ignoreEnd = null;
+  let ignoreEnd;
   let lineno = 0;
   let eol = -1;
   let m;
@@ -1598,7 +1598,7 @@ function applyEmbeddedOverrides(text, ruleset, allow, ignore) {
         ignoreStart ||= lineno;
       } else if ((ignoreEnd = lineno) && ignoreStart) {
         ignore.push([ignoreStart, ignoreEnd]);
-        ignoreStart = ignoreEnd = 0;
+        ignoreStart = 0;
       }
     } else {
       for (const rule of ovr) {

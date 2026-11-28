@@ -272,12 +272,12 @@ const and = new Bucket('and');
 const andOr = new Bucket('and or');
 const attrIS = new Bucket('i s ]'); // "]" is to improve the error message,
 const auto = new Bucket('auto');
-const calc = new Bucket('calc calc-size clamp if min max progress random asin atan atan2 cos exp hypot log pow sin sqrt tan abs mod rem round sign sibling-count sibling-index'); // eslint-disable-line max-len
+const calc = new Bucket('calc calc-size clamp if min max progress random asin atan atan2 cos exp hypot log pow sin sqrt tan abs mod rem round sign sibling-count sibling-index'); // eslint-disable-line @stylistic/max-len
 const colors = new Bucket(NamedColors);
 const containerFn = new Bucket('anchored( scroll-state( style(');
 const important = new Bucket('important');
 /** When a value starting from "f" or "t" is added make sure to fix parser.keyframes() */
-const keyframe = new Bucket('from to contain cover entry entry-crossing exit exit-crossing scroll'); // eslint-disable-line max-len
+const keyframe = new Bucket('from to contain cover entry entry-crossing exit exit-crossing scroll'); // eslint-disable-line @stylistic/max-len
 const layer = new Bucket('layer');
 const not = new Bucket('not');
 const notOnly = new Bucket('not only');
@@ -877,7 +877,7 @@ var Properties = {
   "-webkit-user-modify": "read-only|read-write|write-only"
 };
 
-/* eslint-disable max-len */
+/* eslint-disable @stylistic/max-len */
 
 Properties['-ms-appearance'] = 'icon | ' + (
   Properties['-o-appearance'] = 'none | window | desktop | workspace | document | tooltip | dialog | button | push-button | hyperlink | radio | radio-button | checkbox | menu-item | tab | menu | menubar | pull-down-menu | pop-up-menu | list-menu | radio-group | checkbox-group | outline-tree | range | field | combo-box | signature | password | normal'
@@ -1163,7 +1163,7 @@ const ScopedProperties = {
   },
 };
 
-/* eslint-disable max-len */
+/* eslint-disable @stylistic/max-len */
 
 const _borderShorthand = '<border-shorthand>';
 const _positionArea = (
@@ -1501,7 +1501,7 @@ function vtFailure(unit, what) {
   }
 }
 
-/* eslint-disable max-len */
+/* eslint-disable @stylistic/max-len */
 
 const _conicGradient = '[ [ [ from <angle-zero> ]? <at-pos>? ] || <color-interpolation-method> ]? , [ <angular-color-stop> [, [ [<angle-pct-zero> ,]? <angular-color-stop> ]# ]? ]';
 const _linearGradient = '[ [ [ <angle-zero> | to [[left|right] || [top|bottom]] ] || <color-interpolation-method> ]? , <color-stop-list> ]?';
@@ -1699,6 +1699,7 @@ class Matcher {
   }
 
   braces(min, max, marker, sep, outlier, eatComma) {
+    // eslint-disable-next-line no-use-before-define
     return new BracesMatcher(this, min, max, marker,
       sep && typeof sep === 'string' ? singleTerm(sep) : sep,
       outlier, eatComma,
@@ -2406,7 +2407,7 @@ const OrDieReusing = {must: true, reuse: true};
 const IsDashed = {/** @param {Token} tok */ has: tok => tok.type === '--'};
 // Sticky `y` flag must be used in expressions for StringSource's readMatch
 // Groups must be non-capturing (?:foo) unless explicitly necessary
-const rxCommentUso = /(\*)\[\[[-\w]+]]\*\/|\*(?:[^*]+|\*(?!\/))*(?:\*\/|$)/y;
+const rxCommentUso = /(\*)\[\[[-\w]+]]\*\/|\*[^*]*(?:\*(?!\/)[^*]*)*(?:\*\/|$)/y;
 const rxDigits = /\d+/y;
 const rxMaybeQuote = /\s*(['"]?)/y;
 const rxName = /(?:[-_\da-zA-Z\u00A1-\uFFFF]+|\\(?:[0-9a-fA-F]{1,6}\s?|.|$))+/y;
@@ -2417,7 +2418,7 @@ const rxNumberSign = /(?:(\.)\d+|\d+(?:(\.)\d*)?)(?:(e)[+-]?\d+)?/iy;
 const rxSign = /[-+]/y;
 const rxSpace = /\s+/y;
 const rxSpaceCmtRParen = /(?=\s|\/\*|\))/y;
-const rxSpaceComments = /(?:\s+|\/\*(?:[^*]+|\*(?!\/))*(?:\*\/|$))+/y;
+const rxSpaceComments = /(?:\s+|\/\*[^*]*(?:\*(?!\/)[^*]*)*(?:\*\/|$))+/y;
 const rxSpaceRParen = /\s*\)/y;
 const rxStringDoubleQ = /(?:[^\n\\"]+|\\(?:[0-9a-fA-F]{1,6}\s?|.|\n|$))*/y;
 const rxStringSingleQ = /(?:[^\n\\']+|\\(?:[0-9a-fA-F]{1,6}\s?|.|\n|$))*/y;
@@ -2433,7 +2434,7 @@ const [rxDeclBlock, rxDeclValue] = ((
     `"${rxStringDoubleQ.source}(?:"|\n|$)`, // \n for bad string
     `'${rxStringSingleQ.source}(?:'|\n|$)`, // \n for bad string
     String.raw`\(${blk}\)|\[${blk}]`,
-    String.raw`/\*(?:[^*]+|\*(?!\/))*(?:\*\/|$)`,
+    String.raw`/\*[^*]*(?:\*(?!\/)[^*]*)*(?:\*\/|$)`,
   ].join('|')}|`
 ) => [`{${blk}}|[^`, '[^;'].map(str => RegExp(common + str + exclude + orSlash + '+', 'y')))();
 const isIdentChar = c => c >= 97/*a*/ && c <= 122/*z*/ || c >= 65/*A*/ && c <= 90/*Z*/ ||
@@ -3149,7 +3150,7 @@ const ATS = {
     this._block(stream, start, {
       decl: true,
       event: ['page', {id, pseudo}],
-      ats: marginSyms ||= new Bucket('bottom-center bottom-left-corner bottom-left bottom-right-corner bottom-right left-bottom left-middle left-top right-bottom right-middle right-top top-center top-left-corner top-left top-right-corner top-right'), // eslint-disable-line max-len
+      ats: marginSyms ||= new Bucket('bottom-center bottom-left-corner bottom-left bottom-right-corner bottom-right left-bottom left-middle left-top right-bottom right-middle right-top top-center top-left-corner top-left top-right-corner top-right'), // eslint-disable-line @stylistic/max-len
       scoped: true,
     });
   },
@@ -4183,6 +4184,7 @@ class Parser extends EventDispatcher {
     if (v === 33) v = tok.string;
     else if (tok.name === 'url') v = tok.uri ?? this._function(stream).expr.parts[0].string;
     else stream._failure('STRING, URI, url()');
+    return v;
   }
 
   //#endregion
