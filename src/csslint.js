@@ -38,8 +38,8 @@ import ruleVendorPrefix from './rules/vendor-prefix';
 import ruleWarnings from './rules/warnings';
 import ruleZeroUnits from './rules/zero-units';
 
-/**                                     1                        2      3         4 */
-const rxEmbedded = /\/\*\s*csslint\s+(?:(allow)\s*:|ignore\s*:\s*(start|(end))\b)?((?:[^*]+|\*(?!\/))+?)\*\//ig;
+/**                                     1                        2      3               4 */
+const rxEmbedded = /\/\*\s*csslint\s+(?:(allow)\s*:|ignore\s*:\s*(start|(end))\b|(?=\S))([^*]*(?:\*(?!\/)[^*]*)*)\*\//ig;
 const rxGrammarAbbr = /([-<])(int|len|num|pct|rel-(\w{3}))(?=\W)/g;
 const ABBR_MAP = {
   int: 'integer',

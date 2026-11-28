@@ -1,4 +1,4 @@
-/* eslint-disable max-len */
+/* eslint-disable @stylistic/max-len */
 
 const _conicGradient = '[ [ [ from <angle-zero> ]? <at-pos>? ] || <color-interpolation-method> ]? , [ <angular-color-stop> [, [ [<angle-pct-zero> ,]? <angular-color-stop> ]# ]? ]';
 const _linearGradient = '[ [ [ <angle-zero> | to [[left|right] || [top|bottom]] ] || <color-interpolation-method> ]? , <color-stop-list> ]?';

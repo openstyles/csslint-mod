@@ -29,8 +29,10 @@
   },
   "devDependencies": {
     "@rollup/plugin-json": "^6.1.0",
+    "@stylistic/eslint-plugin": "^6.0.1",
     "chalk": "^6.0.1",
     "eslint": "^10.15.0",
+    "eslint-plugin-secure-coding": "^6.5.5",
     "extensionless": "^2.0.6",
     "fs-extra": "^11.4.1",
     "globals": "^17.14.0",

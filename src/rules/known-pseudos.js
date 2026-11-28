@@ -1,6 +1,6 @@
 export default [{
   name: 'Require use of known pseudo selectors',
-  // eslint-disable-next-line max-len
+  // eslint-disable-next-line @stylistic/max-len
   url: 'https://developer.mozilla.org/docs/Learn/CSS/Building_blocks/Selectors/Pseudo-classes_and_pseudo-elements',
 }, (rule, parser, reporter) => {
   // 1 = requires ":"

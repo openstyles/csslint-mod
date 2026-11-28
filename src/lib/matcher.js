@@ -83,6 +83,7 @@ export default class Matcher {
   }
 
   braces(min, max, marker, sep, outlier, eatComma) {
+    // eslint-disable-next-line no-use-before-define
     return new BracesMatcher(this, min, max, marker,
       sep && typeof sep === 'string' ? singleTerm(sep) : sep,
       outlier, eatComma,

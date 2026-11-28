@@ -1,4 +1,4 @@
-/* eslint-disable max-len */
+/* eslint-disable @stylistic/max-len */
 import {AltMatcher, parse, singleTerm} from './matcher.js';
 
 export const _borderShorthand = '<border-shorthand>';

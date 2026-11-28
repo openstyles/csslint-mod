@@ -14,7 +14,7 @@ export const OrDieReusing = {must: true, reuse: true};
 export const IsDashed = {/** @param {Token} tok */ has: tok => tok.type === '--'};
 // Sticky `y` flag must be used in expressions for StringSource's readMatch
 // Groups must be non-capturing (?:foo) unless explicitly necessary
-const rxCommentUso = /(\*)\[\[[-\w]+]]\*\/|\*(?:[^*]+|\*(?!\/))*(?:\*\/|$)/y;
+const rxCommentUso = /(\*)\[\[[-\w]+]]\*\/|\*[^*]*(?:\*(?!\/)[^*]*)*(?:\*\/|$)/y;
 const rxDigits = /\d+/y;
 const rxMaybeQuote = /\s*(['"]?)/y;
 const rxName = /(?:[-_\da-zA-Z\u00A1-\uFFFF]+|\\(?:[0-9a-fA-F]{1,6}\s?|.|$))+/y;
@@ -25,7 +25,7 @@ const rxNumberSign = /(?:(\.)\d+|\d+(?:(\.)\d*)?)(?:(e)[+-]?\d+)?/iy;
 const rxSign = /[-+]/y;
 const rxSpace = /\s+/y;
 const rxSpaceCmtRParen = /(?=\s|\/\*|\))/y;
-const rxSpaceComments = /(?:\s+|\/\*(?:[^*]+|\*(?!\/))*(?:\*\/|$))+/y;
+const rxSpaceComments = /(?:\s+|\/\*[^*]*(?:\*(?!\/)[^*]*)*(?:\*\/|$))+/y;
 const rxSpaceRParen = /\s*\)/y;
 const rxStringDoubleQ = /(?:[^\n\\"]+|\\(?:[0-9a-fA-F]{1,6}\s?|.|\n|$))*/y;
 const rxStringSingleQ = /(?:[^\n\\']+|\\(?:[0-9a-fA-F]{1,6}\s?|.|\n|$))*/y;
@@ -41,7 +41,7 @@ const [rxDeclBlock, rxDeclValue] = ((
     `"${rxStringDoubleQ.source}(?:"|\n|$)`, // \n for bad string
     `'${rxStringSingleQ.source}(?:'|\n|$)`, // \n for bad string
     String.raw`\(${blk}\)|\[${blk}]`,
-    String.raw`/\*(?:[^*]+|\*(?!\/))*(?:\*\/|$)`,
+    String.raw`/\*[^*]*(?:\*(?!\/)[^*]*)*(?:\*\/|$)`,
   ].join('|')}|`
 ) => [`{${blk}}|[^`, '[^;'].map(str => RegExp(common + str + exclude + orSlash + '+', 'y')))();
 const isIdentChar = c => c >= CC`a` && c <= CC`z` || c >= CC`A` && c <= CC`Z` ||

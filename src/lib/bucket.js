@@ -66,12 +66,12 @@ export const and = new Bucket('and');
 export const andOr = new Bucket('and or');
 export const attrIS = new Bucket('i s ]'); // "]" is to improve the error message,
 export const auto = new Bucket('auto');
-export const calc = new Bucket('calc calc-size clamp if min max progress random asin atan atan2 cos exp hypot log pow sin sqrt tan abs mod rem round sign sibling-count sibling-index'); // eslint-disable-line max-len
+export const calc = new Bucket('calc calc-size clamp if min max progress random asin atan atan2 cos exp hypot log pow sin sqrt tan abs mod rem round sign sibling-count sibling-index'); // eslint-disable-line @stylistic/max-len
 export const colors = new Bucket(NamedColors);
 export const containerFn = new Bucket('anchored( scroll-state( style(');
 export const important = new Bucket('important');
 /** When a value starting from "f" or "t" is added make sure to fix parser.keyframes() */
-export const keyframe = new Bucket('from to contain cover entry entry-crossing exit exit-crossing scroll'); // eslint-disable-line max-len
+export const keyframe = new Bucket('from to contain cover entry entry-crossing exit exit-crossing scroll'); // eslint-disable-line @stylistic/max-len
 export const layer = new Bucket('layer');
 export const not = new Bucket('not');
 export const notOnly = new Bucket('not only');

@@ -1,4 +1,4 @@
-/* eslint-disable max-len */
+/* eslint-disable @stylistic/max-len */
 import Properties from './properties.json' with {type: 'json'};
 
 Properties['-ms-appearance'] = 'icon | ' + (

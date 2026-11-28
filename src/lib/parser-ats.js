@@ -279,7 +279,7 @@ const ATS = {
     this._block(stream, start, {
       decl: true,
       event: ['page', {id, pseudo}],
-      ats: marginSyms ||= new B.Bucket('bottom-center bottom-left-corner bottom-left bottom-right-corner bottom-right left-bottom left-middle left-top right-bottom right-middle right-top top-center top-left-corner top-left top-right-corner top-right'), // eslint-disable-line max-len
+      ats: marginSyms ||= new B.Bucket('bottom-center bottom-left-corner bottom-left bottom-right-corner bottom-right left-bottom left-middle left-top right-bottom right-middle right-top top-center top-left-corner top-left top-right-corner top-right'), // eslint-disable-line @stylistic/max-len
       scoped: true,
     });
   },
